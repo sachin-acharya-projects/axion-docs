@@ -40,6 +40,8 @@ match what you are building.
 
 - [**Templates & Static Files**](templates-static.md) — server-side rendering
   with Jinja2 and serving CSS, JS, and images.
+- [**UI Components**](ui.md) — build HTML structures in Python with a
+  widget-style component system.
 - [**Security**](security.md) — CSRF protection and CORS.
 - [**Configuration**](configuration.md) — every framework setting and how to
   override it.
@@ -62,6 +64,14 @@ python main.py
 ```
 
 Then open <http://127.0.0.1:8000/>.
+
+For a multi-page SSR storefront (template inheritance, static assets, path
+parameters), see [`example-store/`](../example-store/):
+
+```bash
+cd example-store
+python main.py
+```
 
 ---
 

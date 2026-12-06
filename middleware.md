@@ -11,6 +11,36 @@ axion supports two styles:
 Both are registered through `app.use(...)`. Middleware can be applied to the
 whole app, to a path prefix, or to a single route.
 
+## Request body validation
+
+Use the `@validate` decorator to validate JSON request bodies against a schema.
+It supports Pydantic models, dataclasses with `__post_init__`, or any class
+whose `__init__` raises `ValueError` on invalid data:
+
+```python
+import dataclasses
+
+from axion.middleware import validate
+
+
+@dataclasses.dataclass(frozen=True)
+class CreateUser:
+    username: str
+    email: str
+
+    def __post_init__(self):
+        if not self.username:
+            raise ValueError("username is required")
+
+
+@app.route("/api/users", methods=["POST"])
+@validate(CreateUser)
+def create_user(request, response, body: CreateUser):
+    response.json({"username": body.username})
+```
+
+Invalid bodies produce a `400` with the validation error message.
+
 ## Callable-next style
 
 A plain function that calls `next_call()` to continue the chain:

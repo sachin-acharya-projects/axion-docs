@@ -48,6 +48,23 @@ def item(item_id: int, response: Response):
     response.json({"id": item_id, "type": type(item_id).__name__})
 ```
 
+Use `<uuid:name>` to match UUIDs:
+
+```python
+import uuid
+
+@app.route("/users/<uuid:user_id>")
+def get_user(user_id: uuid.UUID, response: Response):
+    response.json({"user_id": str(user_id)})
+```
+
+If a coercion fails (e.g., `int` annotation with non-numeric value on a
+`<name>` pattern), axion returns a `400` with a descriptive error:
+
+```json
+{"error": "Expected integer, got 'abc'"}
+```
+
 `/api/items/42` matches with `item_id = 42`; `/api/items/abc` does not match
 (and yields a `404`). Parameters are available to the handler both as keyword
 arguments and through `request.user_parameters`.
